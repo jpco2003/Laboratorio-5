@@ -95,7 +95,3 @@ La atención observada coincide con la jerarquía visual esperada, validando la 
 2. **Reducir peso visual de secciones secundarias**  
    Atenuar visualmente las secciones “Planes” y “FAQ” durante la primera carga para evitar distracciones iniciales.
 
----
-
-## 9. Estructura del proyecto
-# Laboratorio-5
