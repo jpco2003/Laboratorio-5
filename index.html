@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Eye-Tracking + Heatmap (WebGazer + Heatmap.js)</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Header -->
+  <header class="header">
+    <div class="brand">
+      <div class="logo" aria-hidden="true">DS</div>
+      <div>
+        <h1>Plataforma de Registro</h1>
+        <p class="subtitle">Demo para evaluar atención visual (WebGazer + mapa de calor)</p>
+      </div>
+    </div>
+
+    <nav class="nav">
+      <a href="#beneficios">Beneficios</a>
+      <a href="#planes">Planes</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+  </header>
+
+  <!-- Main content -->
+  <main class="container">
+    <section class="hero">
+      <div class="hero-text">
+        <h2>Regístrate y recibe acceso inmediato</h2>
+        <p>
+          Esta página está diseñada para medir si el usuario identifica el contenido principal y el botón de acción.
+          Tu tarea será encontrar y hacer clic en el botón <strong>Registrarse</strong>.
+        </p>
+
+        <div class="cta-row">
+          <button id="btnRegister" class="cta" type="button">Registrarse</button>
+          <button id="btnSecondary" class="secondary" type="button">Ver detalles</button>
+        </div>
+
+        <div class="note">
+          <strong>Tarea del usuario:</strong> Encuentra y haz clic en el botón <em>Registrarse</em>.
+        </div>
+      </div>
+
+      <div class="hero-card" role="region" aria-label="Resumen">
+        <h3>Resumen</h3>
+        <ul>
+          <li>Seguimiento de mirada con WebGazer</li>
+          <li>Captura de puntos 30–60s</li>
+          <li>Mapa de calor superpuesto (Heatmap.js)</li>
+        </ul>
+        <div class="mini-kpi">
+          <div>
+            <div class="kpi-label">Tiempo de captura</div>
+            <div id="kpiTime" class="kpi-value">0s</div>
+          </div>
+          <div>
+            <div class="kpi-label">Puntos</div>
+            <div id="kpiPoints" class="kpi-value">0</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="beneficios" class="grid">
+      <article class="card">
+        <h3>Rápido</h3>
+        <p>Calibra con clicks en pantalla y captura en 60 segundos.</p>
+      </article>
+      <article class="card">
+        <h3>Visual</h3>
+        <p>Genera el mapa de calor en la misma interfaz.</p>
+      </article>
+      <article class="card">
+        <h3>Exportable</h3>
+        <p>Descarga puntos de fijación en JSON para análisis.</p>
+      </article>
+    </section>
+
+    <section id="planes" class="panel">
+      <h3>Planes</h3>
+      <p>Contenido de ejemplo para observar si los usuarios lo ignoran o lo leen.</p>
+      <div class="plan-row">
+        <div class="plan">
+          <h4>Básico</h4>
+          <p>Acceso al demo y exportación de datos.</p>
+        </div>
+        <div class="plan">
+          <h4>Pro</h4>
+          <p>Incluye análisis guiado y recomendaciones.</p>
+        </div>
+        <div class="plan">
+          <h4>Equipo</h4>
+          <p>Soporte para pruebas con múltiples usuarios.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="faq" class="panel">
+      <h3>FAQ</h3>
+      <details>
+        <summary>¿Esto es eye-tracking real?</summary>
+        <p>Es estimación basada en webcam (WebGazer). Es útil para prototipos y ejercicios académicos.</p>
+      </details>
+      <details>
+        <summary>¿Se guarda video?</summary>
+        <p>No. Solo se registran coordenadas (x,y) localmente en tu navegador.</p>
+      </details>
+      <details>
+        <summary>¿Necesito servidor?</summary>
+        <p>No. Puede ejecutarse localmente con un servidor estático.</p>
+      </details>
+    </section>
+  </main>
+
+  <!-- Controls dock -->
+  <aside class="dock" aria-label="Controles de eye-tracking y heatmap">
+    <div class="dock-row">
+      <button id="btnStart" class="dock-btn primary" type="button">Iniciar captura (60s)</button>
+      <button id="btnStop" class="dock-btn" type="button" disabled>Detener</button>
+      <button id="btnHeatmap" class="dock-btn" type="button" disabled>Generar mapa</button>
+    </div>
+    <div class="dock-row">
+      <button id="btnDownload" class="dock-btn" type="button" disabled>Descargar JSON</button>
+      <button id="btnClear" class="dock-btn danger" type="button">Limpiar</button>
+      <span id="status" class="status">Listo</span>
+    </div>
+    <small class="dock-hint">
+      Nota: el navegador pedirá permiso de cámara. Para calibrar, sigue el punto rojo de WebGazer y mira el botón “Registrarse”.
+    </small>
+  </aside>
+
+  <!-- Heatmap overlay container -->
+  <div id="heatmapContainer" class="heatmap-container" aria-hidden="true"></div>
+
+  <!-- Libraries -->
+  <script src="https://webgazer.cs.brown.edu/webgazer.js"></script>
+  <script src="https://unpkg.com/heatmap.js@2.0.5/build/heatmap.min.js"></script>
+
+  <script src="script.js"></script>
+</body>
+</html>
